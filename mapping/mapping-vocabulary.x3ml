@@ -71,6 +71,8 @@
                                 <instance_generator name="Literal">
                                     <arg name="text" type="xpath">if (contains(../content/text(), ' ---'))
 then substring-before(../content/text(), ' ---')
+else if (../../../instance/@logicalName = 'ObjTextsTypeVgr')
+then replace(../content/text(), '\s*\(&#246;ffentlich\)', '')
 else ../content/text()</arg>
                                     <arg name="language" type="xpath">if (contains(../isoLanguageCode/text(),'--')) then ('und') else (../isoLanguageCode/text())</arg>
                                 </instance_generator>
@@ -185,9 +187,11 @@ else ../content/text()</arg>
                             <entity>
                                 <type>http://www.w3.org/2000/01/rdf-schema#Literal</type>
                                 <instance_generator name="Literal">
-                                    <arg name="text" type="xpath">if (contains(text(), ' ---'))
-then substring-before(text(), ' ---')
-else text()</arg>
+                                    <arg name="text" type="xpath">if (contains(../content/text(), ' ---'))
+then substring-before(../content/text(), ' ---')
+else if (../../../instance/@logicalName = 'ObjTextsTypeVgr')
+then replace(../content/text(), '\s*\(&#246;ffentlich\)', '')
+else ../content/text()</arg>
                                     <arg name="language" type="xpath">if (contains(../isoLanguageCode/text(),'--')) then ('und') else (../isoLanguageCode/text())</arg>
                                 </instance_generator>
                             </entity>
